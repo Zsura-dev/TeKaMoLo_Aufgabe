@@ -1,0 +1,555 @@
+```html
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TeKaMoLo Übung – Aufgabe 1</title>
+  <style>
+    :root{
+      --bg:#f6f8fc;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --brand:#2563eb;
+      --brand2:#22c55e;
+      --bad:#ef4444;
+      --good:#16a34a;
+      --shadow:0 10px 30px rgba(17,24,39,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(37,99,235,.18), transparent 60%),
+        radial-gradient(900px 500px at 110% 0%, rgba(34,197,94,.16), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:22px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      margin:8px 0 18px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      padding:10px 14px;border:1px solid var(--line);border-radius:999px;
+      background:rgba(255,255,255,.65);backdrop-filter: blur(8px);
+      box-shadow:0 6px 16px rgba(17,24,39,.06);
+    }
+    .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+    .brand b{font-size:14px}
+    .brand span{font-size:13px;color:var(--muted)}
+    .homeBtn{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:46px;height:46px;border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.75);backdrop-filter: blur(8px);
+      box-shadow:0 8px 22px rgba(17,24,39,.08);
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      user-select:none;
+    }
+    .homeBtn:hover{transform: translateY(-1px); box-shadow:0 12px 28px rgba(17,24,39,.10)}
+    .homeBtn:active{transform: translateY(0px)}
+    .homeBtn[aria-hidden="true"]{display:none}
+
+    .hero{
+      background:linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.7));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px 18px 16px;
+      display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;
+    }
+    .hero h1{margin:0;font-size:20px;letter-spacing:.2px}
+    .hero p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
+    .chipRow{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--line);
+      background:#fff;
+      padding:6px 10px;border-radius:999px;
+    }
+
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .card{
+      grid-column: span 6;
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+      transition: transform .15s ease, box-shadow .15s ease;
+      cursor:pointer;
+    }
+    .card:hover{transform: translateY(-2px); box-shadow:0 14px 34px rgba(17,24,39,.10)}
+    .card h3{margin:0 0 8px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      margin-top:12px;
+      font-size:12px;
+      color:#0b1b3a;
+      border:1px solid rgba(37,99,235,.25);
+      background:rgba(37,99,235,.08);
+      padding:7px 10px;border-radius:999px;
+    }
+    .pill .k{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+
+    .view{display:none}
+    .view.active{display:block}
+
+    .taskCard{
+      margin-top:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.80));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+    .taskHeader{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .taskHeader h2{margin:0;font-size:18px}
+    .taskHeader .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+    .btnRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+    button{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:600;
+      font-size:13px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+      box-shadow:0 8px 22px rgba(17,24,39,.06);
+    }
+    button:hover{transform: translateY(-1px); box-shadow:0 12px 28px rgba(17,24,39,.09)}
+    button:active{transform: translateY(0px)}
+    .primary{
+      border-color: rgba(37,99,235,.35);
+      background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(34,197,94,.10));
+    }
+    .ghost{
+      background: rgba(255,255,255,.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .statusBar{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.7);
+      margin:12px 0 0;
+    }
+    .statusBar .left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--line);
+      background:#fff;
+      padding:6px 10px;border-radius:999px;
+    }
+    .badge strong{color:var(--text)}
+    .toggle{
+      display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;
+      user-select:none;
+    }
+    .toggle input{width:16px;height:16px}
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      margin-top:14px;
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:#fff;
+    }
+    thead th{
+      text-align:left;
+      padding:12px 12px;
+      font-size:12px;
+      color:var(--muted);
+      background:linear-gradient(180deg, rgba(246,248,252,.85), rgba(246,248,252,.55));
+      border-bottom:1px solid var(--line);
+      letter-spacing:.3px;
+    }
+    tbody td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      vertical-align:middle;
+      font-size:14px;
+    }
+    tbody tr:last-child td{border-bottom:none}
+    .phrase{
+      font-weight:650;
+      letter-spacing:.1px;
+    }
+    select{
+      width:100%;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:600;
+      font-size:13px;
+      outline:none;
+      transition:border-color .12s ease, box-shadow .12s ease;
+    }
+    select:focus{border-color: rgba(37,99,235,.45); box-shadow:0 0 0 4px rgba(37,99,235,.10)}
+    .resultCell{width:140px}
+    .mark{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      font-size:12px;
+      color:var(--muted);
+      background:#fff;
+      white-space:nowrap;
+    }
+    .mark.good{
+      border-color: rgba(22,163,74,.30);
+      background: rgba(22,163,74,.07);
+      color: #0f5132;
+    }
+    .mark.bad{
+      border-color: rgba(239,68,68,.30);
+      background: rgba(239,68,68,.07);
+      color: #7f1d1d;
+    }
+    .solutionHint{
+      display:none;
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .solutionHint b{color:var(--text)}
+    .solutionHint.show{display:block}
+
+    @media (max-width: 900px){
+      .card{grid-column: span 12}
+      .resultCell{width:auto}
+      .btnRow{justify-content:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" role="banner" aria-label="Projektkopf">
+        <div class="dot" aria-hidden="true"></div>
+        <div>
+          <b>TeKaMoLo Übung</b><br>
+          <span>Temporal – Kausal – Modal – Lokal</span>
+        </div>
+      </div>
+
+      <button class="homeBtn" id="homeBtn" title="Zur Startseite" aria-label="Zur Startseite">🏠</button>
+    </header>
+
+    <!-- START -->
+    <section id="startView" class="view active">
+      <div class="hero">
+        <div>
+          <h1>Übungsübersicht</h1>
+          <p>Wähle eine Aufgabe. Auf der Startseite gibt es keine Hinweise auf Lösungen.</p>
+        </div>
+        <div class="chipRow" aria-label="Funktionen">
+          <span class="chip">Antworten prüfen</span>
+          <span class="chip">Zurücksetzen</span>
+          <span class="chip">Lösungen anzeigen</span>
+          <span class="chip">Mehrfach lösbar</span>
+          <span class="chip">Mobil & Laptop</span>
+        </div>
+      </div>
+
+      <div class="grid" role="list" aria-label="Aufgaben">
+        <div class="card" role="listitem" tabindex="0" id="openTask1">
+          <h3>Aufgabe 1 – Sortiere die Angaben in die Tabelle</h3>
+          <p>Ordne jede Angabe der richtigen Kategorie zu: temporal, kausal, modal oder lokal.</p>
+          <div class="pill"><span class="k" aria-hidden="true"></span> Dropdown-Lückentext (TeKaMoLo)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASK -->
+    <section id="taskView" class="view">
+      <div class="taskCard">
+        <div class="taskHeader">
+          <div>
+            <h2>Aufgabe 1. Sortiere die Angaben in die Tabelle.</h2>
+            <div class="sub">
+              Wähle zu jeder Angabe die passende Kategorie: <b>temporal (Wann?)</b>, <b>kausal (Warum?)</b>, <b>modal (Wie?)</b> oder <b>lokal (Wo? / Wohin?)</b>.
+            </div>
+          </div>
+
+          <div class="btnRow">
+            <button class="primary" id="checkBtn">Antworten prüfen</button>
+            <button class="ghost" id="resetBtn">Zurücksetzen</button>
+            <button class="ghost" id="solutionsBtn">Lösungen anzeigen</button>
+          </div>
+        </div>
+
+        <div class="statusBar" aria-live="polite">
+          <div class="left">
+            <span class="badge">Ergebnis: <strong id="scoreText">—</strong></span>
+            <span class="badge">Hinweis: <strong>Grün</strong> = richtig, <strong>Rot</strong> = falsch</span>
+          </div>
+          <label class="toggle" title="Farbliche Markierung ein-/ausschalten">
+            <input type="checkbox" id="colorToggle" checked />
+            Farbliche Markierung
+          </label>
+        </div>
+
+        <table aria-label="Tabelle: TeKaMoLo Angaben">
+          <thead>
+            <tr>
+              <th style="width:44%">Angabe</th>
+              <th style="width:38%">Kategorie</th>
+              <th class="resultCell">Kontrolle</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const categories = [
+      {key:"temporal", label:"temporal"},
+      {key:"kausal",   label:"kausal"},
+      {key:"modal",    label:"modal"},
+      {key:"lokal",    label:"lokal"}
+    ];
+
+    // 25 Angaben (entsprechend der Lösungsliste)
+    const items = [
+      {text:"gestern",                    correct:"temporal"},
+      {text:"aufgrund der Verspätung",    correct:"kausal"},
+      {text:"im Park",                    correct:"lokal"},
+      {text:"wegen des Regens",           correct:"kausal"},
+      {text:"mit meinen Freunden",        correct:"modal"},
+      {text:"am Wochenende",              correct:"temporal"},
+      {text:"dank der sozialen Netzwerke",correct:"kausal"},
+      {text:"zu Hause",                   correct:"lokal"},
+      {text:"aus Neugier",                correct:"kausal"},
+      {text:"sehr schnell",               correct:"modal"},
+      {text:"in der Bibliothek",          correct:"lokal"},
+      {text:"heute Morgen",               correct:"temporal"},
+      {text:"mit dem Bus",                correct:"modal"},
+      {text:"vor Begeisterung",           correct:"kausal"},
+      {text:"aus Berlin",                 correct:"lokal"},
+      {text:"aus Langeweile",             correct:"kausal"},
+      {text:"im Sommer",                  correct:"temporal"},
+      {text:"gern",                       correct:"modal"},
+      {text:"auf der Straße",             correct:"lokal"},
+      {text:"wegen eines Problems",       correct:"kausal"},
+      {text:"in Ruhe",                    correct:"modal"},
+      {text:"letzte Woche",               correct:"temporal"},
+      {text:"nach der Schule",            correct:"temporal"},
+      {text:"aus Liebe",                  correct:"kausal"},
+      {text:"mit Liebe",                  correct:"modal"}
+    ];
+
+    // Views
+    const startView = document.getElementById("startView");
+    const taskView  = document.getElementById("taskView");
+    const homeBtn   = document.getElementById("homeBtn");
+
+    function showStart(){
+      startView.classList.add("active");
+      taskView.classList.remove("active");
+      homeBtn.setAttribute("aria-hidden","true");
+      homeBtn.style.display = "none";
+      document.title = "TeKaMoLo Übung – Start";
+    }
+    function showTask(){
+      startView.classList.remove("active");
+      taskView.classList.add("active");
+      homeBtn.removeAttribute("aria-hidden");
+      homeBtn.style.display = "inline-flex";
+      document.title = "TeKaMoLo Übung – Aufgabe 1";
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    // Render
+    const tbody = document.getElementById("rows");
+    function makeSelect(id){
+      const sel = document.createElement("select");
+      sel.id = id;
+      sel.innerHTML = `
+        <option value="" selected disabled>Bitte wählen …</option>
+        ${categories.map(c => `<option value="${c.key}">${c.label}</option>`).join("")}
+      `;
+      return sel;
+    }
+
+    function render(){
+      tbody.innerHTML = "";
+      items.forEach((it, idx) => {
+        const tr = document.createElement("tr");
+
+        const tdPhrase = document.createElement("td");
+        tdPhrase.innerHTML = `<span class="phrase">${it.text}</span>`;
+
+        const tdSel = document.createElement("td");
+        const sel = makeSelect("sel_"+idx);
+        sel.addEventListener("change", () => {
+          clearRowState(idx);
+          updateScoreDash();
+        });
+        tdSel.appendChild(sel);
+
+        const tdRes = document.createElement("td");
+        tdRes.className = "resultCell";
+        tdRes.innerHTML = `
+          <span class="mark" id="mark_${idx}">—</span>
+          <div class="solutionHint" id="sol_${idx}">Lösung: <b>${it.correct}</b></div>
+        `;
+
+        tr.appendChild(tdPhrase);
+        tr.appendChild(tdSel);
+        tr.appendChild(tdRes);
+        tbody.appendChild(tr);
+      });
+      updateScoreDash();
+    }
+
+    // State
+    const scoreText = document.getElementById("scoreText");
+    const colorToggle = document.getElementById("colorToggle");
+    let solutionsVisible = false;
+
+    function updateScoreDash(){
+      const total = items.length;
+      let answered = 0;
+      let correct = 0;
+
+      items.forEach((it, idx) => {
+        const sel = document.getElementById("sel_"+idx);
+        const val = sel.value;
+        if(val){
+          answered++;
+          if(val === it.correct) correct++;
+        }
+      });
+
+      scoreText.textContent = (answered === 0)
+        ? "—"
+        : `Richtig: ${correct} von ${total}`;
+    }
+
+    function clearRowState(idx){
+      const mark = document.getElementById("mark_"+idx);
+      mark.classList.remove("good","bad");
+      mark.textContent = "—";
+      const sel = document.getElementById("sel_"+idx);
+      sel.style.borderColor = "var(--line)";
+      sel.style.boxShadow = "none";
+    }
+
+    function applyRowState(idx, isCorrect){
+      const mark = document.getElementById("mark_"+idx);
+      const sel  = document.getElementById("sel_"+idx);
+
+      mark.classList.remove("good","bad");
+      if(!colorToggle.checked){
+        mark.textContent = isCorrect ? "richtig" : "falsch";
+        sel.style.borderColor = "var(--line)";
+        sel.style.boxShadow = "none";
+        return;
+      }
+
+      if(isCorrect){
+        mark.classList.add("good");
+        mark.textContent = "richtig";
+        sel.style.borderColor = "rgba(22,163,74,.45)";
+        sel.style.boxShadow = "0 0 0 4px rgba(22,163,74,.10)";
+      }else{
+        mark.classList.add("bad");
+        mark.textContent = "falsch";
+        sel.style.borderColor = "rgba(239,68,68,.45)";
+        sel.style.boxShadow = "0 0 0 4px rgba(239,68,68,.10)";
+      }
+    }
+
+    function checkAnswers(){
+      const total = items.length;
+      let correctCount = 0;
+
+      items.forEach((it, idx) => {
+        const sel = document.getElementById("sel_"+idx);
+        const val = sel.value;
+        const ok = (val && val === it.correct);
+        if(ok) correctCount++;
+        applyRowState(idx, ok);
+      });
+
+      scoreText.textContent = `Richtig: ${correctCount} von ${total}`;
+    }
+
+    function resetAll(){
+      items.forEach((_, idx) => {
+        const sel = document.getElementById("sel_"+idx);
+        sel.value = "";
+        clearRowState(idx);
+      });
+      scoreText.textContent = "—";
+      setSolutions(false);
+    }
+
+    function setSolutions(show){
+      solutionsVisible = show;
+      items.forEach((_, idx) => {
+        const hint = document.getElementById("sol_"+idx);
+        hint.classList.toggle("show", solutionsVisible);
+      });
+      document.getElementById("solutionsBtn").textContent =
+        solutionsVisible ? "Lösungen ausblenden" : "Lösungen anzeigen";
+    }
+
+    // Events
+    document.getElementById("openTask1").addEventListener("click", showTask);
+    document.getElementById("openTask1").addEventListener("keydown", (e) => {
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); showTask(); }
+    });
+    homeBtn.addEventListener("click", showStart);
+
+    document.getElementById("checkBtn").addEventListener("click", checkAnswers);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+    document.getElementById("solutionsBtn").addEventListener("click", () => setSolutions(!solutionsVisible));
+
+    colorToggle.addEventListener("change", () => {
+      items.forEach((it, idx) => {
+        const sel = document.getElementById("sel_"+idx);
+        const val = sel.value;
+        if(!val){
+          clearRowState(idx);
+        }else{
+          applyRowState(idx, val === it.correct);
+        }
+      });
+    });
+
+    // Init
+    render();
+    showStart();
+  </script>
+</body>
+</html>
+```
